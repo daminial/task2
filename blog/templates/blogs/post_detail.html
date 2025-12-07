@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - Мой Блог{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <article class="card">
+            <div class="card-body">
+                <h1 class="card-title">{{ post.title }}</h1>
+                <div class="text-muted mb-4">
+                    <small>
+                        <i class="bi bi-calendar"></i> {{ post.date_added|date:"d.m.Y H:i" }}
+                        <i class="bi bi-person ms-3"></i> {{ post.author.username }}
+                    </small>
+                </div>
+                <div class="card-text">
+                    {{ post.text|linebreaks }}
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Назад к списку
+                    </a>
+                    {% if user == post.author %}
+                    <div>
+                        <a href="{% url 'edit_post' post.pk %}" class="btn btn-primary">
+                            <i class="bi bi-pencil"></i> Редактировать
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
+{% endblock %}

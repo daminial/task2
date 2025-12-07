@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои записи - Мой Блог{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Мои записи</h2>
+
+        {% if posts %}
+            <div class="list-group">
+                {% for post in posts %}
+                    <div class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">{{ post.title }}</h5>
+                            <small>{{ post.date_added|date:"d.m.Y H:i" }}</small>
+                        </div>
+                        <p class="mb-1">{{ post.text|truncatewords:20 }}</p>
+                        <div class="mt-2">
+                            <a href="{% url 'post_detail' post.pk %}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> Просмотр
+                            </a>
+                            <a href="{% url 'edit_post' post.pk %}" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i> Редактировать
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                У вас пока нет записей.
+                <a href="{% url 'new_post' %}" class="alert-link">Создайте первую!</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
